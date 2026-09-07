@@ -31,8 +31,10 @@ print(chose_winner(name))
 #             return a + b
 #         Di file utama lu (main.py), bagaimana cara lu mengimpor fungsi tambah tersebut dari math_utils lalu menggunakannya untuk menjumlahkan 5 + 10? Tuliskan baris kode import dan pemanggilannya.
 
+import math_utils
 
-
+output = math_utils.add(12,12)
+print(output)
 # Soal 3: "The HTTP Request Simulation" (Dasar Request API)
 
 #     Materi: Memahami konsep dasar pemanggilan API menggunakan modul populer requests (simulasi pengambilan data web).
@@ -48,10 +50,21 @@ print(chose_winner(name))
 
 import requests
 
-respon = requests.get('https://jsonplaceholder.typicode.com.')
 
-print(respon.status_code)  # Menghasilkan angka 200 jika berhasil
+url = 'https://jsonplaceholder.typicode.com/users'
 
+try:
+    respon = requests.get(url,timeout=5)
+    respon.raise_for_status    
+    
+    data = respon.json()
+    print("Data Successs to get:",data["title"])
+except requests.exceptions.ConnectionError:
+      print("Gagal terhubung! Periksa koneksi internet Anda atau cek penulisan URL.")
+except requests.exceptions.Timeout:
+     print("Waktu koneksi habis (Timeout). Server terlalu lama merespon.")    
+except Exception  as e:
+    print("Terjadi eror lainn:",e)
 
 
 # Soal 4: "The JSON API Data Filter" (Mengolah Data Hasil API)
