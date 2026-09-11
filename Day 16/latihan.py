@@ -75,18 +75,33 @@ except Exception  as e:
 #     Misalkan lu dapet data dari API cuaca palsu berbentuk dictionary kayak gini:
 #     Python
 
-#     data_cuaca = {
-#         "kota": "Jakarta",
-#         "suhu": 32,
-#         "kondisi": "Cerah Berawan",
-#         "kelembapan": 75
-#     }
+    data_cuaca = {
+        "kota": "Jakarta",
+        "suhu": 32,
+        "kondisi": "Cerah Berawan",
+        "kelembapan": 75
+    }
 
 #     Buat fungsi bernama format_info_cuaca(data):
 
 #         Ambil nilai "kota" dan "suhu" dari dictionary tersebut.
 
 #         Return string dengan format: "Cuaca di [kota] saat ini [suhu] derajat Celsius."
+
+
+
+def format_info_cuaca(data):
+    take_city_suhu = ["kota","suhu"]
+    public_data = {k:v for k,v in data.items() if k in take_city_suhu}
+    # kenapa k:v ini gak langusng aja di dalam for kan keambil juga toh sebagai key nya kenapa harus di tambahin ini
+    # berati fungsi untuk sebagai variabel kah or repertasi dari key nya itu, makanmya di condition if di jalinin dua key itu gak satu doang
+    # k:v = itruksi untuk python agar mengerti ini akan di jaidkan dictionary
+    # Ya, k dan v adalah variabel sementara (placeholder).
+    return public_data
+
+print(format_info_cuaca(data_cuaca))
+    
+
 
 # Soal 5: "The Error Handling API Call" (API yang Tahan Banting)
 
@@ -100,3 +115,15 @@ except Exception  as e:
 #         Jika berhasil terkoneksi, return string: "Koneksi ke server berhasil!".
 
 #         Jika terjadi error koneksi atau timeout (gunakan except Exception as e:), return string: "Gagal terhubung ke server: [pesan_error]".
+
+import requests
+
+url = 'https://dummyjson.com'
+
+def safe_connection(url_api):
+    try:
+        response = requests.get(url_api)
+    except Exception  as e:
+        print("Terjadi eror lainn:",e)
+
+print(safe_connection(url))
