@@ -35,6 +35,7 @@ import math_utils
 
 output = math_utils.add(12,12)
 print(output)
+
 # Soal 3: "The HTTP Request Simulation" (Dasar Request API)
 
 #     Materi: Memahami konsep dasar pemanggilan API menggunakan modul populer requests (simulasi pengambilan data web).
@@ -55,10 +56,10 @@ url = 'https://jsonplaceholder.typicode.com/users'
 
 try:
     respon = requests.get(url,timeout=5)
-    respon.raise_for_status    
+    respon.raise_for_status()    
     
     data = respon.json()
-    print("Data Successs to get:",data["title"])
+    print("Data Successs to get:",data[0]["name"])
 except requests.exceptions.ConnectionError:
       print("Gagal terhubung! Periksa koneksi internet Anda atau cek penulisan URL.")
 except requests.exceptions.Timeout:
@@ -115,15 +116,3 @@ print(format_info_cuaca(data_cuaca))
 #         Jika berhasil terkoneksi, return string: "Koneksi ke server berhasil!".
 
 #         Jika terjadi error koneksi atau timeout (gunakan except Exception as e:), return string: "Gagal terhubung ke server: [pesan_error]".
-
-import requests
-
-url = 'https://dummyjson.com'
-
-def safe_connection(url_api):
-    try:
-        response = requests.get(url_api)
-    except Exception  as e:
-        print("Terjadi eror lainn:",e)
-
-print(safe_connection(url))
