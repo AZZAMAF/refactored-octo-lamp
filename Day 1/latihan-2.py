@@ -32,10 +32,10 @@ else:
 #     Print: "Ini angka Genap" atau "Ini angka Ganjil".
 Number = int(input("Put Number Here :"))
 
-if Number % 2:
-    print("this Number is ganjil")
-elif Number % 3:
+if Number % 2 == 0 :
     print("this is genap")
+else:
+    print("this Number is ganjil")
 # pertama saya atur input as int 
 # if number gepan maka hasilnya 0
 # else number ganjil maka hasilnya 3

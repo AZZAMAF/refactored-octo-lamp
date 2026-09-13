@@ -11,11 +11,11 @@ name = input("Name :")
 birthYear = int(input("Birth year : "))
 age = 2026 - birthYear 
 
-print(f"Hallo {name}, umur kamu sekarang sekitar {age}")
+print(f"Hallo {name}, umur kamu sekarang sekitar {age} tahun")
 
-# roblem 1.4: String Slicing (Mengambil potongan)
+# problem 1.4: String Slicing (Mengambil potongan)
 # Diberikan string text = "Programming".
 #     Print hanya kata "Gram" dari string tersebut (Gunakan teknik slicing [start:stop]).
 #     Clue: Kalau mau ambil dari indeks 3 sampai 6, kamu tulis text[3:7]. Coba otak-atik angkanya sampai dapat "Gram".
 text = "programming"
-print(text[3:7])
+print(text[0:11])
