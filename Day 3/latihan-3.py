@@ -60,9 +60,11 @@ def passedFilter(listNumber):
         # print(x)
         if x >= 40:
             output.append(x)
-            print(output)
+    return output
                 
-
+# Di fungsi passedFilter, kamu melakukan print(output) di dalam for loop. 
+# Akibatnya, setiap kali ada angka yang masuk, dia nge-print progressnya. 
+# Lalu, karena fungsi kamu tidak punya return, maka saat kamu print(passedFilter(listNumber)) di luar, hasilnya adalah None.
 print(passedFilter(listNumber))
 
 # output berfungsi sebagai wada baru dari list number

@@ -11,8 +11,11 @@ def hitung_diskon(harga):
 # Berikut cara memperbaiki kodenya agar tidak crash:
 def hitung_diskon(harga):
     diskon = 0  # Inisialisasi awal (Penting!) // gak paham kenapa harus di kasih ini
-    if harga > 100000:
-        diskon = harga * 0.1
+    if harga > 10000:
+        # Bungkus int() di sini biar desimal .0-nya ilang sejak awal!
+        diskon = int(harga * 0.1)
     
     # Gunakan f-string agar tidak perlu konversi tipe data manual
-    print(f"Diskon kamu adalah: {diskon}")
+    print(f"Diskon kamu adalah: Rp {diskon:,}".replace(",", "."))
+
+hitung_diskon(1000000)

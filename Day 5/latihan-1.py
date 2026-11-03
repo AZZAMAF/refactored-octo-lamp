@@ -36,7 +36,7 @@ feedPet("Bird")
 print('\n')
 def callAllpet(allPet):
     for p in allPet:
-        print(f" Hallo this is {p['name']} lapar: {p['HungryLevel']} Status Hidup:{p['status']}")  
+        print(f" Hallo this is {p['name']} lapar: {p['HungryLevel']} Status:{p['status']}")  
         
         
 callAllpet(Pet)

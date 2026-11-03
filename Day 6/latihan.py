@@ -24,8 +24,8 @@ def oneWord(word):
     return word[0]
     # kenapa return gak jalan jirr
 
-result = oneWord('hallo')
-print(result)
+hasilnya = oneWord('hallo')
+print(hasilnya)
 
 # 4. Luas Persegi: Buat fungsi yang menerima sisi persegi, kembalikan luasnya (sisi * sisi).
 def ractangel(a):
@@ -55,7 +55,7 @@ def bigNumber(a,b):
     elif b >= a:
         return b
 
-angkaBesar = bigNumber(12,32)
+angkaBesar = bigNumber(12,100)
 print(angkaBesar)
 
 # 7. Sapaan: Buat fungsi yang menerima nama dan umur,
